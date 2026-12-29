@@ -1,0 +1,60 @@
+<!doctype html><html><head><meta charset="utf-8"><title>End-to-End Retail Sales & Demand Forecasting</title><style>
+body{font-family:Inter,Arial,sans-serif;margin:0;background:#f1f5f9;color:#0f172a}header{background:#0f2a44;color:#fff;padding:28px 36px}h1{margin:0;font-size:28px}.sub{opacity:.85;margin-top:6px}
+.wrap{max-width:1180px;margin:24px auto;padding:0 20px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.card{background:#fff;border-left:5px solid #0e7c7b;border-radius:12px;padding:18px;box-shadow:0 2px 10px #0001}.l{font-size:12px;letter-spacing:.08em;color:#64748b;font-weight:700}.v{font-size:28px;font-weight:800;color:#0f2a44;margin:6px 0}.s{color:#64748b;font-size:13px}
+.panel{background:#fff;border-radius:12px;padding:22px;margin-top:20px;box-shadow:0 2px 10px #0001}img{width:100%;border-radius:8px}
+.t{width:100%;border-collapse:collapse;font-size:13px}.t th{background:#0e7c7b;color:#fff;padding:9px;text-align:left}.t td{padding:8px;border-bottom:1px solid #e2e8f0}
+footer{color:#64748b;font-size:12px;padding:24px;text-align:center}</style></head><body>
+<header><h1>End-to-End Retail Sales & Demand Forecasting</h1><div class="sub">Sarthak Kashyap • MIS / Data Analytics Portfolio • Synthetic data modelled on large-company scale — not actual company data</div></header>
+<div class="wrap"><div class="cards"><div class="card"><div class="l">Transactions</div><div class="v">90,000</div><div class="s">25 stores, 120 products</div></div><div class="card"><div class="l">Sales (2 yrs)</div><div class="v">₹40.90 cr</div><div class="s">Margin 25.8%</div></div><div class="card"><div class="l">Forecast MAPE</div><div class="v">11.8%</div><div class="s">90-day holdout vs 13.4% naive</div></div><div class="card"><div class="l">Stockout rate</div><div class="v">3.6%</div><div class="s">Flagged transactions</div></div></div>
+<div class="panel"><h2>Dashboard</h2><img src="charts/dashboard.png" alt="dashboard"></div>
+<div class="panel"><h2>Key insights & recommendations</h2><ul><li>Forecast beats naive baseline on 90-day holdout: MAPE 11.8% vs 13.4%, MAE ₹65,030/day — good enough for staffing/inventory planning bands, not exact SKU orders.</li><li>Top category Grocery contributes ₹12.41 cr; margin leaders differ from sales leaders, so promotions should protect margin %.</li><li>Stockout flags affect 3.6% of transactions — link forecast to replenishment for high-velocity SKUs before festive peaks.</li><li>Seasonality (annual + weekday) is material: plan inventory and rosters by month/weekday, and re-train monthly with rolling holdout.</li><li>Next step: SKU-store level forecast with price/promotion features and prediction intervals.</li></ul></div>
+<div class="panel"><h2>Summary table</h2><table class="dataframe t">
+  <thead>
+    <tr style="text-align: right;">
+      <th>category</th>
+      <th>sales</th>
+      <th>margin</th>
+      <th>txns</th>
+      <th>margin_%</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Grocery</td>
+      <td>124087009.0</td>
+      <td>35407588.0</td>
+      <td>30605</td>
+      <td>28.5</td>
+    </tr>
+    <tr>
+      <td>Electronics</td>
+      <td>88553300.0</td>
+      <td>26361020.0</td>
+      <td>17201</td>
+      <td>29.8</td>
+    </tr>
+    <tr>
+      <td>Fashion</td>
+      <td>71051580.0</td>
+      <td>21730597.0</td>
+      <td>21106</td>
+      <td>30.6</td>
+    </tr>
+    <tr>
+      <td>Beauty</td>
+      <td>46978796.0</td>
+      <td>14331630.0</td>
+      <td>10495</td>
+      <td>30.5</td>
+    </tr>
+    <tr>
+      <td>Home</td>
+      <td>32801659.0</td>
+      <td>7797803.0</td>
+      <td>10593</td>
+      <td>23.8</td>
+    </tr>
+  </tbody>
+</table></div></div>
+<footer>Methods, SQL, Python and Excel workbook are included in this project folder. Power BI DAX measures: powerbi_dax.md</footer></body></html>
