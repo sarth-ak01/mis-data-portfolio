@@ -1,0 +1,95 @@
+<!doctype html><html><head><meta charset="utf-8"><title>India AQI tracker (demo data)</title><style>
+body{font-family:Inter,Arial,sans-serif;margin:0;background:#f1f5f9;color:#0f172a}header{background:#0f2a44;color:#fff;padding:28px 36px}h1{margin:0;font-size:28px}.sub{opacity:.85;margin-top:6px}
+.wrap{max-width:1180px;margin:24px auto;padding:0 20px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.card{background:#fff;border-left:5px solid #0e7c7b;border-radius:12px;padding:18px;box-shadow:0 2px 10px #0001}.l{font-size:12px;letter-spacing:.08em;color:#64748b;font-weight:700}.v{font-size:28px;font-weight:800;color:#0f2a44;margin:6px 0}.s{color:#64748b;font-size:13px}
+.panel{background:#fff;border-radius:12px;padding:22px;margin-top:20px;box-shadow:0 2px 10px #0001}img{width:100%;border-radius:8px}
+.t{width:100%;border-collapse:collapse;font-size:13px}.t th{background:#0e7c7b;color:#fff;padding:9px;text-align:left}.t td{padding:8px;border-bottom:1px solid #e2e8f0}
+footer{color:#64748b;font-size:12px;padding:24px;text-align:center}</style></head><body>
+<header><h1>India AQI tracker (demo data)</h1><div class="sub">Sarthak Kashyap - synthetic demo feed, real API connection is my TODO</div></header>
+<div class="wrap"><div class="cards"><div class="card"><div class="l">Cities tracked</div><div class="v">10</div><div class="s">365 days each</div></div><div class="card"><div class="l">Records</div><div class="v">3,650</div><div class="s">Daily AQI + pollutants</div></div><div class="card"><div class="l">Delhi avg AQI</div><div class="v">214</div><div class="s">215 Poor+ days</div></div><div class="card"><div class="l">Worst city avg</div><div class="v">Delhi</div><div class="s">214 AQI</div></div></div>
+<div class="panel"><h2>Dashboard</h2><img src="charts/dashboard.png" alt="dashboard"></div>
+<div class="panel"><h2>Key insights & recommendations</h2><ul><li>Delhi has the highest average AQI (214); Delhi averages 214 with 215 Poor-or-worse days in the demo year.</li><li>Winter peak pattern is visible in the Delhi trend — alerts and health advisories should be seasonal, not only reactive.</li><li>Methodology caveat: this portfolio build uses a clearly-labelled synthetic feed with an API-ready schema. For production, ingest CPCB/data.gov.in or OpenAQ, keep station metadata, deduplicate timestamps, flag sensor outages, and never average AQI across stations without documenting weights.</li><li>Quality flags mark suspect records; publish coverage % by city alongside averages so missing monitors do not hide pollution.</li><li>Dashboard design: city ranking, trend with Poor threshold (200), category distribution and exceedance days for non-technical readers.</li></ul></div>
+<div class="panel"><h2>Summary table</h2><table class="dataframe t">
+  <thead>
+    <tr style="text-align: right;">
+      <th>city</th>
+      <th>avg_aqi</th>
+      <th>max_aqi</th>
+      <th>poor_or_worse_days</th>
+      <th>avg_pm25</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Delhi</td>
+      <td>213.7</td>
+      <td>373</td>
+      <td>215</td>
+      <td>139.0</td>
+    </tr>
+    <tr>
+      <td>Noida</td>
+      <td>189.6</td>
+      <td>351</td>
+      <td>166</td>
+      <td>122.4</td>
+    </tr>
+    <tr>
+      <td>Patna</td>
+      <td>175.9</td>
+      <td>330</td>
+      <td>119</td>
+      <td>114.2</td>
+    </tr>
+    <tr>
+      <td>Lucknow</td>
+      <td>167.6</td>
+      <td>339</td>
+      <td>99</td>
+      <td>108.5</td>
+    </tr>
+    <tr>
+      <td>Kolkata</td>
+      <td>150.7</td>
+      <td>304</td>
+      <td>73</td>
+      <td>97.5</td>
+    </tr>
+    <tr>
+      <td>Mumbai</td>
+      <td>108.9</td>
+      <td>261</td>
+      <td>26</td>
+      <td>70.3</td>
+    </tr>
+    <tr>
+      <td>Hyderabad</td>
+      <td>99.2</td>
+      <td>255</td>
+      <td>15</td>
+      <td>64.4</td>
+    </tr>
+    <tr>
+      <td>Pune</td>
+      <td>95.8</td>
+      <td>256</td>
+      <td>13</td>
+      <td>62.4</td>
+    </tr>
+    <tr>
+      <td>Bengaluru</td>
+      <td>83.1</td>
+      <td>233</td>
+      <td>2</td>
+      <td>53.5</td>
+    </tr>
+    <tr>
+      <td>Chennai</td>
+      <td>78.3</td>
+      <td>225</td>
+      <td>3</td>
+      <td>51.2</td>
+    </tr>
+  </tbody>
+</table></div></div>
+<footer>Methods, SQL, Python and Excel workbook are included in this project folder. Power BI DAX measures: powerbi_dax.md</footer></body></html>
