@@ -1,31 +1,40 @@
-# E-Commerce Funnel Drop-Off Analysis
+# E-commerce funnel — where are people dropping?
 
-**Author:** Sarthak Kashyap — MIS Executive / Data Analyst  
-**Stack:** SQL, Python (pandas), Excel, Power BI-ready DAX  
-**Data:** Synthetic data generated at realistic large-company scale/structure for portfolio demonstration. **Not actual company data.**
+I always wondered why so many people add things to cart and then just leave. In my MIS work I mostly see final sales numbers, not the full journey. So I made this project to understand the funnel properly.
 
-## Business problem
-Pinpoint where shoppers drop from landing to purchase, quantify revenue lost at cart/checkout, and compare channel/device quality.
+Data is synthetic, made by me for practice. 80,000 sessions, one year, different channels and devices. Not real company data.
 
-## What I built
-- SQL schema + analysis queries (`sql/`)
-- Python analysis with pandas (`python/analysis.py` — run it to reproduce KPIs)
-- Excel dashboard workbook with KPI cards, charts and Power BI-ready tables (`excel/`)
-- Multi-panel dashboard image (`charts/dashboard.png`) and interactive-style HTML report (`dashboard.html`)
-- Power BI DAX measures (`powerbi_dax.md`)
+## What I checked
 
-## Key insights
-- Overall purchase conversion is 5.67% from 80,000 sessions; the weakest step is **Add to Cart**, so UX/payment friction there has the highest leverage.
-- Abandoned carts represent ₹1.17 cr in potential revenue — recovering even 5% equals ₹5.8 L.
-- Best channel: Email (7.25%); weakest: Social (3.77%) — shift budget/testing toward high-intent traffic.
-- Mobile drives most sessions but converts below desktop: prioritise mobile checkout speed, guest checkout, UPI/wallet prominence and cart-recovery messages.
-- Recommendations: exit-intent offers only on high-value carts, payment-failure retry, address auto-fill, and A/B test checkout steps by device.
+Landing -> product view -> add to cart -> checkout -> purchase
 
-## Resume bullet
-- Built e-commerce funnel analysis on 80,000 synthetic sessions (SQL/Python/Excel/Power BI DAX), quantifying 5.67% conversion and ₹1.17 cr abandoned-cart revenue with channel/device recommendations.
+Main numbers I got:
+- Purchase conversion: 5.67%
+- Revenue: about Rs 1.10 crore
+- Cart value left behind: about Rs 1.17 crore. This number surprised me, it is more than the actual revenue.
+- Email traffic converted best (7.25%), social was weakest (3.77%)
+- Mobile had most sessions but conversion was lower than desktop
 
-## How to run
-```bash
-python python/analysis.py
-```
-Open `dashboard.html` in a browser and the workbook in `excel/`.
+My simple conclusion: fixing mobile checkout and cart recovery will help more than only bringing more traffic.
+
+## Tools I used
+
+SQL for funnel queries, Python (pandas) for cleaning and checking, Excel for the dashboard, and I also wrote Power BI DAX measures in `powerbi_dax.md` for practice.
+
+## Problems I faced
+
+First my funnel counts were wrong because I was counting sessions and users in the same column. I fixed it after checking the totals manually in Excel. Also channel names had spelling differences, so I cleaned them in Python before grouping.
+
+## What I learned
+
+- Conversion % alone is not enough, revenue lost is also important
+- Device-wise checking is very important, overall number hides mobile problem
+- Window functions in SQL are useful for step-wise comparison
+
+## Next I want to improve
+
+- [ ] Add payment failure reason
+- [ ] Try a small A/B test type comparison
+- [ ] Make Power BI file properly, right now DAX only
+
+Run: `python python/analysis.py`
