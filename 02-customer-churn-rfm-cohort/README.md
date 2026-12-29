@@ -1,30 +1,31 @@
-# Customer churn and RFM — my practice project
+# "How will you find customers who may leave?"
 
-This one I made because in interviews people ask, "how will you find customers who may leave?" I did not have a good answer earlier. So I learnt RFM and cohort analysis and built this.
+That interview question is where this project started. I did not have a good answer, so I learnt RFM and cohort analysis and built this to practise.
 
-Synthetic data again — 9,000 customers and 65,485 transactions made by me. No real customer data.
+_Synthetic data again — 9,000 customers and 65,485 transactions made by me. No real customer data._
 
-## My approach
+### How did I score customers?
 
-First I did RFM in SQL. Recency, frequency, monetary. I used CTEs and NTILE() for scoring. Then in Python I checked the segments, and in Excel I made the dashboard.
+In SQL, using recency, frequency and monetary value, with CTEs and `NTILE()` for scoring. Then I checked the segments in Python and built the dashboard in Excel.
 
-Segments I got:
-- Champions: 2,265 customers
-- At-risk + dormant: 3,600 customers, with about Rs 1.93 crore old spend
+### Who came out where?
 
-Then I made a cohort table — customers grouped by the month they started, and I checked how many came back in month 1, month 2 and so on.
+- **Champions:** 2,265 customers
+- **At-risk + dormant:** 3,600 customers, with about Rs 1.93 crore old spend
 
-## Honest notes
+After that I made a cohort table — customers grouped by the month they started — and checked how many came back in month 1, month 2 and so on.
 
-Cohort part took me the most time. My first heatmap was wrong because I was dividing by total customers instead of that month's cohort size. After fixing, retention drop became clear.
+### What went wrong?
 
-Also one learning: RFM only shows behaviour. It does not prove why a customer left. For a real company I would test offers on a small group first.
+The cohort part took me the most time. My first heatmap was wrong because I was dividing by total customers instead of that month's cohort size. After fixing it, the retention drop became clear.
 
-## What I would do with this in a job
+One more learning: RFM only shows behaviour. It does not prove why a customer left. For a real company I would test offers on a small group first.
+
+### If this were my job
 
 Champions ko discount dene ki jagah early access / referral. At-risk customers ko pehle win-back offer. Dormant par zyada paisa waste nahi karna chahiye. (Writing some notes in Hinglish because that is how I think while working.)
 
-## TODO
+### Later, maybe
 
 - [ ] Add churn prediction simple model later
 - [ ] Month-wise segment movement chart
