@@ -1,37 +1,48 @@
-# E-commerce funnel — where are people dropping?
+# Where does the funnel leak? An e-commerce drop-off study
 
-I always wondered why so many people add things to cart and then just leave. In my MIS work I mostly see final sales numbers, not the full journey. So I made this project to understand the funnel properly.
+In my MIS work I usually see the final sales number, not the journey behind it. This project was my way of following that journey end to end — especially the people who add something to the cart and then simply leave.
 
-Data is synthetic, made by me for practice. 80,000 sessions, one year, different channels and devices. Not real company data.
+> **Data note:** synthetic data created by me for practice — 80,000 sessions over one year, across channels and devices. Not real company data.
 
-## What I checked
+## The journey I tracked
 
-Landing -> product view -> add to cart -> checkout -> purchase
+`Landing -> product view -> add to cart -> checkout -> purchase`
 
-Main numbers I got:
-- Purchase conversion: 5.67%
-- Revenue: about Rs 1.10 crore
-- Cart value left behind: about Rs 1.17 crore. This number surprised me, it is more than the actual revenue.
-- Email traffic converted best (7.25%), social was weakest (3.77%)
-- Mobile had most sessions but conversion was lower than desktop
+## Headline numbers
 
-My simple conclusion: fixing mobile checkout and cart recovery will help more than only bringing more traffic.
+| Measure | Result |
+| --- | --- |
+| Purchase conversion | 5.67% |
+| Revenue | about Rs 1.10 crore |
+| Cart value left behind | about Rs 1.17 crore |
+| Best-converting channel | Email (7.25%) |
+| Weakest channel | Social (3.77%) |
+| Mobile vs desktop | Mobile brought the most sessions, but converted lower than desktop |
 
-## Tools I used
+The figure that surprised me most: the cart value left behind (about Rs 1.17 crore) is larger than the revenue actually earned.
 
-SQL for funnel queries, Python (pandas) for cleaning and checking, Excel for the dashboard, and I also wrote Power BI DAX measures in `powerbi_dax.md` for practice.
+## My takeaway
 
-## Problems I faced
+Fixing mobile checkout and cart recovery should help more than simply bringing in more traffic.
 
-First my funnel counts were wrong because I was counting sessions and users in the same column. I fixed it after checking the totals manually in Excel. Also channel names had spelling differences, so I cleaned them in Python before grouping.
+## How I built it
 
-## What I learned
+- **SQL** — funnel queries, including window functions for step-wise comparison
+- **Python (pandas)** — cleaning and checking
+- **Excel** — the dashboard
+- **Power BI** — DAX measures written for practice in `powerbi_dax.md`
 
-- Conversion % alone is not enough, revenue lost is also important
-- Device-wise checking is very important, overall number hides mobile problem
-- Window functions in SQL are useful for step-wise comparison
+## A mistake worth mentioning
 
-## Next I want to improve
+My first funnel counts were wrong because I was counting sessions and users in the same column. I caught it by checking the totals manually in Excel. Channel names also had spelling differences, so I cleaned them in Python before grouping.
+
+## What stayed with me
+
+- Conversion % on its own is not enough — revenue lost matters too.
+- Device-wise checking is essential; the overall number hides the mobile problem.
+- Window functions in SQL are genuinely useful for step-wise comparison.
+
+## Still on my list
 
 - [ ] Add payment failure reason
 - [ ] Try a small A/B test type comparison
