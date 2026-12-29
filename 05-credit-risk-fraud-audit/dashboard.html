@@ -1,0 +1,67 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Credit risk check - learning project</title><style>
+body{font-family:Inter,Arial,sans-serif;margin:0;background:#f1f5f9;color:#0f172a}header{background:#0f2a44;color:#fff;padding:28px 36px}h1{margin:0;font-size:28px}.sub{opacity:.85;margin-top:6px}
+.wrap{max-width:1180px;margin:24px auto;padding:0 20px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.card{background:#fff;border-left:5px solid #0e7c7b;border-radius:12px;padding:18px;box-shadow:0 2px 10px #0001}.l{font-size:12px;letter-spacing:.08em;color:#64748b;font-weight:700}.v{font-size:28px;font-weight:800;color:#0f2a44;margin:6px 0}.s{color:#64748b;font-size:13px}
+.panel{background:#fff;border-radius:12px;padding:22px;margin-top:20px;box-shadow:0 2px 10px #0001}img{width:100%;border-radius:8px}
+.t{width:100%;border-collapse:collapse;font-size:13px}.t th{background:#0e7c7b;color:#fff;padding:9px;text-align:left}.t td{padding:8px;border-bottom:1px solid #e2e8f0}
+footer{color:#64748b;font-size:12px;padding:24px;text-align:center}</style></head><body>
+<header><h1>Credit risk check - learning project</h1><div class="sub">Sarthak Kashyap - synthetic loan data, not bank data</div></header>
+<div class="wrap"><div class="cards"><div class="card"><div class="l">Loans</div><div class="v">30,000</div><div class="s">Synthetic portfolio</div></div><div class="card"><div class="l">Default rate</div><div class="v">12.1%</div><div class="s">Class imbalance noted</div></div><div class="card"><div class="l">Fraud flags</div><div class="v">113</div><div class="s">0.4% anomaly rate</div></div><div class="card"><div class="l">Best threshold</div><div class="v">0.20</div><div class="s">See precision/recall table</div></div></div>
+<div class="panel"><h2>Dashboard</h2><img src="charts/dashboard.png" alt="dashboard"></div>
+<div class="panel"><h2>Key insights & recommendations</h2><ul><li>Base default rate is 12.1% — accuracy alone is misleading under class imbalance; precision/recall at the review threshold matter.</li><li>At threshold 0.20: precision 31.3%, recall 49.6%, flagged 5,766 loans for review. Lower thresholds catch more defaults but flood operations with false positives.</li><li>Default risk rises sharply in lower credit bands and with EMI burden/existing loans — policy should combine score + affordability, not score alone.</li><li>Subgroup check by employment/region is included to monitor fairness; do not use protected attributes for decisions, and validate on out-of-time data before deployment.</li><li>Fraud flags are rare (113 cases): treat as audit queue with manual review, not auto-rejection.</li><li>Executive recommendation: pilot threshold 0.20 with manual review, track approval rate, loss given default and subgroup outcomes monthly.</li></ul></div>
+<div class="panel"><h2>Summary table</h2><table class="dataframe t">
+  <thead>
+    <tr style="text-align: right;">
+      <th>threshold</th>
+      <th>flagged</th>
+      <th>precision_%</th>
+      <th>recall_%</th>
+      <th>false_positive_rate_%</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0.10</td>
+      <td>13817</td>
+      <td>19.6</td>
+      <td>74.7</td>
+      <td>42.1</td>
+    </tr>
+    <tr>
+      <td>0.15</td>
+      <td>8961</td>
+      <td>24.9</td>
+      <td>61.5</td>
+      <td>25.5</td>
+    </tr>
+    <tr>
+      <td>0.20</td>
+      <td>5766</td>
+      <td>31.3</td>
+      <td>49.6</td>
+      <td>15.0</td>
+    </tr>
+    <tr>
+      <td>0.25</td>
+      <td>3788</td>
+      <td>39.5</td>
+      <td>41.2</td>
+      <td>8.7</td>
+    </tr>
+    <tr>
+      <td>0.30</td>
+      <td>2669</td>
+      <td>47.8</td>
+      <td>35.1</td>
+      <td>5.3</td>
+    </tr>
+    <tr>
+      <td>0.40</td>
+      <td>1538</td>
+      <td>59.9</td>
+      <td>25.4</td>
+      <td>2.3</td>
+    </tr>
+  </tbody>
+</table></div></div>
+<footer>Methods, SQL, Python and Excel workbook are included in this project folder. Power BI DAX measures: powerbi_dax.md</footer></body></html>
