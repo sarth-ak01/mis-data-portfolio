@@ -1,29 +1,21 @@
-# MIS & Data Analytics Portfolio v2 — Sarthak Kashyap
+# My MIS / Data projects
 
-Five large-scale portfolio projects. **All data is synthetic** (modelled on large-company scale/structure) unless labelled otherwise — not actual company data.
+Hi, I am Sarthak Kashyap. I work in MIS and data reporting, mostly with Excel, SQL, Python and Power BI.
 
-## 01-ecommerce-funnel-dropoff
-- Repo folder: `01-ecommerce-funnel-dropoff/` — GitHub: https://github.com/sarth-ak01/mis-data-portfolio/tree/main/01-ecommerce-funnel-dropoff
-- KPIs: Sessions: 80,000, Purchase conversion: 5.67%, Revenue: ₹1.10 cr, Revenue lost (cart): ₹1.17 cr
-- Resume: E-Commerce Funnel Drop-Off Analysis — SQL/Python/Excel/Power BI DAX on 80,000 synthetic sessions; quantified conversion, abandoned-cart revenue loss and channel/device drop-off with dashboard.
+I made these projects for practice and for my portfolio. The data is synthetic — I created it myself to look like the size of data in a bigger company. It is **not** real company data, and these are not office projects. I am writing this clearly so nobody gets confused.
 
-## 02-customer-churn-rfm-cohort
-- Repo folder: `02-customer-churn-rfm-cohort/` — GitHub: https://github.com/sarth-ak01/mis-data-portfolio/tree/main/02-customer-churn-rfm-cohort
-- KPIs: Customers: 9,000, Transactions: 65,485, Champions: 2,265, At-risk + dormant: 3,600
-- Resume: Customer Churn & Retention (RFM/Cohort) — SQL CTEs/window functions + Python on 9,000 customers/40k+ transactions; segmented Champions vs At-Risk and built cohort retention heatmap.
+## Projects
 
-## 03-retail-sales-demand-forecasting
-- Repo folder: `03-retail-sales-demand-forecasting/` — GitHub: https://github.com/sarth-ak01/mis-data-portfolio/tree/main/03-retail-sales-demand-forecasting
-- KPIs: Transactions: 90,000, Sales (2 yrs): ₹40.90 cr, Forecast MAPE: 11.8%, Stockout rate: 3.6%
-- Resume: Retail Sales & Demand Forecasting — SQLite/SQL/Python on 90,000 transactions, 25 stores; margin/stockout/seasonality KPIs and 90-day holdout forecast evaluation vs naive baseline.
+1. [E-commerce funnel](01-ecommerce-funnel-dropoff/) — where do people leave before buying?
+2. [Customer churn / RFM](02-customer-churn-rfm-cohort/) — which customers are loyal and which ones may stop buying?
+3. [Retail sales forecasting](03-retail-sales-demand-forecasting/) — my biggest one. 90,000 transactions, 25 stores.
+4. [India AQI tracker](04-india-aqi-public-data-tracker/) — Delhi air quality made me curious.
+5. [Credit risk check](05-credit-risk-fraud-audit/) — loan default and fraud flags.
 
-## 04-india-aqi-public-data-tracker
-- Repo folder: `04-india-aqi-public-data-tracker/` — GitHub: https://github.com/sarth-ak01/mis-data-portfolio/tree/main/04-india-aqi-public-data-tracker
-- KPIs: Cities tracked: 10, Records: 3,650, Delhi avg AQI: 214, Worst city avg: Delhi
-- Resume: India AQI Public-Data Tracker — Python/SQL/Excel/HTML dashboard for 10 cities × 365 days with exceedance KPIs, quality flags and methodology/source caveats (synthetic demo feed, API-ready).
+For my resume I mostly show projects 3, 1 and 2 because in those I used SQL + Python + Excel together.
 
-## 05-credit-risk-fraud-audit
-- Repo folder: `05-credit-risk-fraud-audit/` — GitHub: https://github.com/sarth-ak01/mis-data-portfolio/tree/main/05-credit-risk-fraud-audit
-- KPIs: Loans: 30,000, Default rate: 12.1%, Fraud flags: 113, Best threshold: 0.20
-- Resume: Credit Risk & Fraud Audit — Python/SQL/Excel on 30,000 synthetic loans; class-imbalance-aware threshold precision/recall, credit-band and subgroup fairness analysis, executive dashboard.
+## Small note
 
+Some folders still have my rough notes and TODOs. That is fine, I am still learning. If you open a project, first read its README, then see `dashboard.html` and the Excel file.
+
+GitHub: https://github.com/sarth-ak01
