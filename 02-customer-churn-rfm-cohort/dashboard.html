@@ -1,0 +1,81 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Customer Churn & Retention — RFM / Cohort</title><style>
+body{font-family:Inter,Arial,sans-serif;margin:0;background:#f1f5f9;color:#0f172a}header{background:#0f2a44;color:#fff;padding:28px 36px}h1{margin:0;font-size:28px}.sub{opacity:.85;margin-top:6px}
+.wrap{max-width:1180px;margin:24px auto;padding:0 20px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.card{background:#fff;border-left:5px solid #0e7c7b;border-radius:12px;padding:18px;box-shadow:0 2px 10px #0001}.l{font-size:12px;letter-spacing:.08em;color:#64748b;font-weight:700}.v{font-size:28px;font-weight:800;color:#0f2a44;margin:6px 0}.s{color:#64748b;font-size:13px}
+.panel{background:#fff;border-radius:12px;padding:22px;margin-top:20px;box-shadow:0 2px 10px #0001}img{width:100%;border-radius:8px}
+.t{width:100%;border-collapse:collapse;font-size:13px}.t th{background:#0e7c7b;color:#fff;padding:9px;text-align:left}.t td{padding:8px;border-bottom:1px solid #e2e8f0}
+footer{color:#64748b;font-size:12px;padding:24px;text-align:center}</style></head><body>
+<header><h1>Customer Churn & Retention — RFM / Cohort</h1><div class="sub">Sarthak Kashyap • MIS / Data Analytics Portfolio • Synthetic data modelled on large-company scale — not actual company data</div></header>
+<div class="wrap"><div class="cards"><div class="card"><div class="l">Customers</div><div class="v">9,000</div><div class="s">2023–2025 cohorts</div></div><div class="card"><div class="l">Transactions</div><div class="v">65,485</div><div class="s">₹8.98 cr revenue</div></div><div class="card"><div class="l">Champions</div><div class="v">2,265</div><div class="s">High R+F+M</div></div><div class="card"><div class="l">At-risk + dormant</div><div class="v">3,600</div><div class="s">₹1.93 cr historic value</div></div></div>
+<div class="panel"><h2>Dashboard</h2><img src="charts/dashboard.png" alt="dashboard"></div>
+<div class="panel"><h2>Key insights & recommendations</h2><ul><li>Champions are 25.2% of customers but drive a disproportionate revenue share — protect with early access/loyalty, not blanket discounts.</li><li>3,600 customers are At Risk/Dormant with ₹1.93 cr historic spend: win-back should target At Risk first (recent enough, high frequency).</li><li>Cohort heatmap shows retention decay by signup month; compare month-1 and month-3 retention to judge onboarding quality, not just acquisition volume.</li><li>Use RFM in CRM: Champions→referral/VIP, Loyal→cross-sell, New→second-order nudge within 30 days, At Risk→personalised offer, Dormant→low-cost reactivation only.</li><li>Caveat: RFM is behavioural, not causal; validate with campaign holdouts before scaling spend.</li></ul></div>
+<div class="panel"><h2>Summary table</h2><table class="dataframe t">
+  <thead>
+    <tr style="text-align: right;">
+      <th>segment</th>
+      <th>customers</th>
+      <th>revenue</th>
+      <th>avg_frequency</th>
+      <th>avg_recency</th>
+      <th>customer_%</th>
+      <th>revenue_%</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Champions</td>
+      <td>2265</td>
+      <td>43684584.0</td>
+      <td>12.8</td>
+      <td>20.3</td>
+      <td>25.2</td>
+      <td>48.6</td>
+    </tr>
+    <tr>
+      <td>Loyal</td>
+      <td>2035</td>
+      <td>22406291.0</td>
+      <td>8.3</td>
+      <td>54.6</td>
+      <td>22.6</td>
+      <td>24.9</td>
+    </tr>
+    <tr>
+      <td>At Risk</td>
+      <td>1100</td>
+      <td>11482940.0</td>
+      <td>8.1</td>
+      <td>195.6</td>
+      <td>12.2</td>
+      <td>12.8</td>
+    </tr>
+    <tr>
+      <td>Dormant / Lost</td>
+      <td>2500</td>
+      <td>7787416.0</td>
+      <td>2.7</td>
+      <td>356.7</td>
+      <td>27.8</td>
+      <td>8.7</td>
+    </tr>
+    <tr>
+      <td>New / Promising</td>
+      <td>602</td>
+      <td>2427860.0</td>
+      <td>3.6</td>
+      <td>24.0</td>
+      <td>6.7</td>
+      <td>2.7</td>
+    </tr>
+    <tr>
+      <td>Needs Attention</td>
+      <td>498</td>
+      <td>2034187.0</td>
+      <td>3.5</td>
+      <td>76.4</td>
+      <td>5.5</td>
+      <td>2.3</td>
+    </tr>
+  </tbody>
+</table></div></div>
+<footer>Methods, SQL, Python and Excel workbook are included in this project folder. Power BI DAX measures: powerbi_dax.md</footer></body></html>
