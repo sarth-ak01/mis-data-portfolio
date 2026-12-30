@@ -1,40 +1,28 @@
-# Retail forecasting — work log
+# Retail sales forecasting — mera sabse bada project
 
-My biggest project so far. The aim was something end to end, like real MIS work: clean the data, report the KPIs, then forecast. Not just one chart.
+Ye mera sabse bada project hai. 90,000 transactions, 25 stores, 120 products, 2 saal ka data (2024–2025). Data synthetic hai, practice ke liye banaya tha — kisi real store chain ka data nahi hai.
 
-**Dataset (synthetic, made by me):** 90,000 transactions, 25 stores, 120 products, 2 years. Stored in SQLite so I could practise SQL joins properly. Practice data — not any company's data.
+Main end-to-end MIS kaam seekhna chahta tha: data saaf karna, SQL se KPI nikaalna, Excel dashboard, phir forecast. Isliye isko Monday morning wali briefing ki tarah likha hai — jaise operations team ko batana ho ki is hafte kahan dhyaan dein.
 
----
+## Pehle ek data wali gadbad, jo mujhe khud mili
 
-**Stage 1 — Cleaning.** Transaction data cleaned in Python.
+Reconcile karte time pata chala do sales numbers aapas mein match nahi karte. Transactions jodo to 2 saal ki sales ₹36.35 crore, daily file mein ₹40.90 crore — 12.5% zyada. Margin ke rupees dono mein same hain. Matlab ek file mein sales column galat scale par hai.
 
-**Stage 2 — KPI queries.** SQL for sales, margin, stockout and seasonality KPIs.
+Isliye maine dono ko alag rakha: store/SKU ke faisle transactions par, forecast daily series par. Dono ko mix nahi kiya. Interview mein ye baat main khud batata hu — galti chhupane se achha hai pehle din se saaf rakho.
 
-**Stage 3 — Dashboard.** Excel view by store and category.
+## Jo samajh aaya
 
-**Stage 4 — Forecast.** A simple model using trend + weekday/month seasonality.
+- Saare stores lagbhag ek jaise hain — top store ₹1.503 crore, bottom ₹1.386 crore. Real chain mein aisa nahi hota, ye synthetic data ki pehchan hai. Phir bhi store 23 par dhyaan dena chahiye: sabse kam sales, sabse zyada stockout (4.32%, chain average 3.62%).
+- Grocery sabse badi category hai, sales ka 34.1%. Fashion aur Beauty ka margin sabse achha (kareeb 30.5%), Home ka sabse kam 23.8%.
+- Top 20 SKU hi 44.2% sales laate hain. Matlab availability paisa dekh ke protect karo, shelf quantity units dekh ke.
+- Discount dene se units nahi badhe is data mein — margin 32.7% se gir ke 15.9% ho gaya 20% discount par, units per transaction wahi 3.20. Discount week ko jawab dena padega ki margin ke badle mila kya.
 
-**Stage 5 — Honest test.** Checked on the last 90 days, kept separate as a holdout, so I do not fool myself.
+## Forecast aur meri sabse badi galti
 
----
+Pehle version mein maine same data par train bhi kiya aur test bhi — result bahut achha dikha, jo jhooth tha. Phir last 90 din alag rakh ke test kiya (holdout). Tab asal number aaya: daily MAPE 11.85%, weekly kareeb 6.1%.
 
-### What came out
+Matlab weekly planning ke liye forecast theek hai, roz ke exact number ke liye nahi. Festival, promotion ya store band ho to forecast par bharosa mat karo — vo sab training data mein hai hi nahi.
 
-- Total sales: **Rs 40.90 crore** in 2 years
-- Margin: **25.8%**
-- Stockout flags: **3.6%** of transactions
-- Forecast MAPE: **11.8%** on holdout (naive method was 13.4%)
+Files: SQL `sql/` mein, Excel dashboard `excel/` mein, `dashboard.html` visual hai, detail `store_ops_playbook.md` mein.
 
-MAPE 11.8% is not perfect, I know. For daily planning it is okay; for exact SKU ordering it is not enough. I have written this honestly because in an interview I should be able to explain the limit also.
-
-### Bumps along the way
-
-- Festive-season spikes were making the forecast too high, so I had to check the month effect separately.
-- Some products had very low sales, and the store-level forecast became unstable.
-- First I trained on the full data and tested on the same data — results looked too good. Then I learnt about holdout and redid it.
-
-### Next on the list
-
-- [ ] SKU-store level forecast for top products only
-- [ ] Add price and promotion data
-- [ ] Prediction range instead of a single number
+TODO: daily file ko transactions se dobara banana hai taaki dono sales ek ho jayein. Abhi pending hai.
