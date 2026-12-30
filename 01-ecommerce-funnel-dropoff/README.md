@@ -1,51 +1,29 @@
-# Where does the funnel leak? An e-commerce drop-off study
+# E-commerce funnel — log cart chhod ke kyun jaate hain?
 
-In my MIS work I usually see the final sales number, not the journey behind it. This project was my way of following that journey end to end — especially the people who add something to the cart and then simply leave.
+Meri MIS job mein mujhe sirf final sales number dikhta tha. Hamesha sochta tha, itne log cart mein item daalte hain, phir kharidte kyun nahi? Isi sawal se ye project banaya.
 
-> **Data note:** synthetic data created by me for practice — 80,000 sessions over one year, across channels and devices. Not real company data.
+Data synthetic hai, practice ke liye khud generate kiya — 80,000 sessions, ek saal, 6 channels, 3 devices. Real company ka data nahi hai.
 
-## The journey I tracked
+## Jo mila
 
-`Landing -> product view -> add to cart -> checkout -> purchase`
+Funnel aisa hai: Landing 80,000 → Product View 44,869 → Add to Cart 9,152 → Checkout 6,123 → Payment 5,023 → Purchase 4,535. Matlab conversion sirf 5.67%.
 
-## Headline numbers
+Sabse shocking number ye tha — revenue kareeb ₹1.10 crore, lekin cart mein chhoda hua value kareeb ₹1.17 crore. Matlab jo gaya, vo kamaye hue se zyada hai.
 
-| Measure | Result |
-| --- | --- |
-| Purchase conversion | 5.67% |
-| Revenue | about Rs 1.10 crore |
-| Cart value left behind | about Rs 1.17 crore |
-| Best-converting channel | Email (7.25%) |
-| Weakest channel | Social (3.77%) |
-| Mobile vs desktop | Mobile brought the most sessions, but converted lower than desktop |
+Pehle mujhe laga mobile checkout kharab hoga. Data dekhne par aadha sach nikla:
+- Mobile par log product page tak hi kam pahuchte hain — 53.75% vs desktop 62.38%. Mobile conversion 5.23%, desktop 6.86%.
+- Social se aane wale log sirf 44.26% product dekhte hain, Email wale 65.67%. Social conversion 3.77%, Email 7.25%. Matlab Social traffic zyada laane se fayda nahi, intent hi kam hai.
+- View se Cart har jagah kareeb 20% hai. Ye step sab jagah weak hai, kisi ek jagah broken nahi.
+- Aadhe cart kabhi buy hi nahi karte — 9,152 cart mein se 4,535 purchase.
 
-The figure that surprised me most: the cart value left behind (about Rs 1.17 crore) is larger than the revenue actually earned.
+## Meri galti / seekh
 
-## My takeaway
+Shuru mein main sirf conversion rate dekh raha tha. Baad mein samjha step-by-step todna padta hai, warna pata hi nahi chalta leak kahan hai. Aur ek cheez — test chalane ka socha to pata chala roz ~219 sessions par chhota improvement pakadne mein 58–125 din lagenge. Isliye ek time par ek hi test, pehle mobile wala.
 
-Fixing mobile checkout and cart recovery should help more than simply bringing in more traffic.
+## Agar real company hoti to pehle kya karta
 
-## How I built it
+Pehle mobile landing par product + price + delivery upar dikhata, phir cart reminder (bina discount ke pehle). Naya traffic baad mein — leaking bucket mein paani daalne ka matlab nahi.
 
-- **SQL** — funnel queries, including window functions for step-wise comparison
-- **Python (pandas)** — cleaning and checking
-- **Excel** — the dashboard
-- **Power BI** — DAX measures written for practice in `powerbi_dax.md`
+Tools: SQL queries `sql/` mein, Python cleaning ke liye, Excel dashboard `excel/` mein, `dashboard.html` khol ke visual dekh sakte ho. Power BI DAX practice `powerbi_dax.md` mein hai.
 
-## A mistake worth mentioning
-
-My first funnel counts were wrong because I was counting sessions and users in the same column. I caught it by checking the totals manually in Excel. Channel names also had spelling differences, so I cleaned them in Python before grouping.
-
-## What stayed with me
-
-- Conversion % on its own is not enough — revenue lost matters too.
-- Device-wise checking is essential; the overall number hides the mobile problem.
-- Window functions in SQL are genuinely useful for step-wise comparison.
-
-## Still on my list
-
-- [ ] Add payment failure reason
-- [ ] Try a small A/B test type comparison
-- [ ] Make Power BI file properly, right now DAX only
-
-Run: `python python/analysis.py`
+TODO: checkout step ko payment method ke hisaab se todna hai, abhi nahi kiya.
