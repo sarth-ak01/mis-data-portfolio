@@ -1,31 +1,24 @@
-# Delhi winter, in numbers: my AQI tracker
+# India AQI tracker — Delhi mein rehta hu, hawa dekh ke banaya
 
-> I live in Delhi. In winter we check AQI almost daily. I wanted to see if I can make a simple tracker myself and understand the data properly, not just see one number on phone.
+Main Delhi mein rehta hu. Sardi mein roz AQI check karte hain, lekin phone par ek number se poori baat samajh nahi aati. Is mahine pichli sardi se bura tha kya? Kitne din sach mein kharab the? Noida Delhi se behtar hai kya?
 
-## First, an honesty note
+Isi liye ye project banaya — 10 shehron ki simple report card, jo aam aadmi 2 minute mein padh sake.
 
-Right now the data in this folder is a **synthetic demo feed** which I made in the same format. It is **not live CPCB data**. I kept the structure API-ready so later I can connect CPCB / data.gov.in / OpenAQ. I do not want to show fake data as real, so I am writing this at the start only.
+**Ek baat pehle saaf kar du:** abhi is folder ka data synthetic demo hai, maine khud banaya hai real wale format mein. Ye live CPCB data nahi hai, aur in numbers ko kisi sheher ki asal hawa mat samajhna. Structure aisa rakha hai ki baad mein CPCB / data.gov.in se real data jod sakun.
 
-## Coverage
+## Demo saal mein jo dikha
 
-**10 cities x 365 days = 3,650 records** — PM2.5, PM10, NO2, AQI category and quality flags.
+10 sheher × 365 din = 3,650 records.
 
-## The Delhi picture
+- Delhi sabse kharab — average AQI 214, 365 mein se 215 din Poor ya usse bura. Poore saal sirf 7 din Satisfactory ya behtar, Good ek bhi nahi.
+- Noida bhi peeche nahi — average 190, 166 kharab din. Matlab Noida jaane se hawa nahi sudhregi.
+- Chennai (78) aur Bengaluru (83) sabse saaf.
+- Har sheher ka sabse bura mahina Dec–Feb, sabse achha Jul–Aug (baarish wala). January ka average 187, July ka 83. Matlab taiyaari sardi se pehle karni hai, mask wagera pehle se.
 
-- Average AQI in my demo year: **214**
-- Days Poor or worse: **215**
-- Winter months were the worst, which matches what we see in real life also.
+Ek seekh ye mili: average number dhokha deta hai. Kolkata ka average 151 hai, sunne mein moderate lagta hai, lekin har 5 mein se 1 din Poor ya bura tha. Isliye report card mein kharab dinon ki ginti alag se di hai.
 
-## Three things this taught me
+Aur data quality bhi — 74 records (2.0%) par suspect flag hai. Real version mein har grade ke saath ye bhi likhna padega ki data kitna complete tha, warna band monitor sheher ko saaf dikha dega.
 
-1. An AQI average can hide bad days, so an exceedance-days count is also needed.
-2. Missing monitor data is a big issue — if a station is off, the average looks better wrongly.
-3. Source and method should be written clearly, otherwise the dashboard looks nice but nobody can trust it.
+Poori report cards `city_report_cards.md` mein hain, Excel aur `dashboard.html` bhi hai.
 
-## Main pending work
-
-- [ ] Connect real CPCB/data.gov.in API
-- [ ] Station-wise data, not only city average
-- [ ] Daily auto-refresh
-
-_Tools: Python for cleaning, SQL for city queries, Excel + HTML for the dashboard._
+TODO: data.gov.in ki API key leke real data jodna hai. Abhi demo par hi hai, jhooth nahi bolunga.
