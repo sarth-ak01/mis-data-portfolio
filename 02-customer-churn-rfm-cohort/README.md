@@ -1,34 +1,23 @@
-# "How will you find customers who may leave?"
+# Customer churn — kaun jaane wala hai, aur uske liye karna kya hai?
 
-That interview question is where this project started. I did not have a good answer, so I learnt RFM and cohort analysis and built this to practise.
+Ye project ek interview sawal se shuru hua tha jiska jawab main achhe se nahi de paya tha: "Jo customers chhod ke jaane wale hain, unhe kaise pehchanoge?" Sirf pehchanna aadha kaam hai, isliye maine segment ke hisaab se action plan bhi banaya — kisko message jaye, kisko offer mile, kisko bilkul discount na mile.
 
-_Synthetic data again — 9,000 customers and 65,485 transactions made by me. No real customer data._
+Data synthetic hai — 9,000 customers, 65,485 transactions (Jan 2023–Dec 2025). Real customer data nahi hai, koi real campaign bhi nahi chalaya. Campaign wale numbers what-if hain, result nahi.
 
-### How did I score customers?
+## Teen baatein jo data ne sikhayi
 
-In SQL, using recency, frequency and monetary value, with CTEs and `NTILE()` for scoring. Then I checked the segments in Python and built the dashboard in Excel.
+**1. Dusra order hi sabse mushkil hai.** Pehle mahine ke baad sirf 33.2% customers dobara kharidte hain. Uske baad curve flat ho jati hai. Matlab naye customer ko dusri baar lana, purane ko win-back karne se zyada important hai.
 
-### Who came out where?
+**2. Thode se log hi paisa laate hain.** Champions segment — 2,265 customers (25.2%) — kul value ka 48.6% laata hai, kareeb ₹4.37 crore. Loyal mila lo to aadhe se kam customers 73.5% value de rahe hain. Meri note to self: Champions ko discount mat do, early access ya referral do, warna apni hi margin khaoge.
 
-- **Champions:** 2,265 customers
-- **At-risk + dormant:** 3,600 customers, with about Rs 1.93 crore old spend
+**3. Jaane wale pehle dikh jate hain.** At Risk wale 1,100 customers pehle regular kharidte the (average 8.1 orders), phir chup ho gaye — median 165 din se order nahi. Inhi ko win-back karna sabse faydemand hai. Dormant segment sabse bada hai (2,500 log) lekin value sirf 8.7% — unpar zyada kharcha karna bekaar hai.
 
-After that I made a cohort table — customers grouped by the month they started — and checked how many came back in month 1, month 2 and so on.
+Ek hisaab bhi lagaya: agar At Risk ke 10% log ek order aur kar dein to kareeb ₹1,41,653 gross banta hai. Ye assumption hai, guarantee nahi — script `python/retention_scenarios.py` mein assumptions upar saaf likhi hain.
 
-### What went wrong?
+## Kaise banaya
 
-The cohort part took me the most time. My first heatmap was wrong because I was dividing by total customers instead of that month's cohort size. After fixing it, the retention drop became clear.
+RFM scoring SQL mein (`sql/01_rfm_cohort.sql`, CTE aur NTILE use kiya), cohort retention bhi wahi hai. Excel dashboard aur `dashboard.html` visual ke liye. Poora action plan `crm_action_plan.md` mein hai.
 
-One more learning: RFM only shows behaviour. It does not prove why a customer left. For a real company I would test offers on a small group first.
+Shuru mein cohort wala hisaab galat kar raha tha — jo cohort abhi chhota hai use 0% count kar raha tha. Baad mein theek kiya, ab sirf utne hi mahine count hote hain jitne observe ho sakte hain.
 
-### If this were my job
-
-Champions ko discount dene ki jagah early access / referral. At-risk customers ko pehle win-back offer. Dormant par zyada paisa waste nahi karna chahiye. (Writing some notes in Hinglish because that is how I think while working.)
-
-### Later, maybe
-
-- [ ] Add churn prediction simple model later
-- [ ] Month-wise segment movement chart
-- [ ] Clean the Excel dashboard colours a bit
-
-Files: `sql/01_rfm_cohort.sql`, `python/analysis.py`, Excel dashboard in `excel/`, open `dashboard.html` to see summary.
+TODO: segment ke hisaab se Excel mein alag sheet banana hai taaki CRM team seedha list nikaal sake.
