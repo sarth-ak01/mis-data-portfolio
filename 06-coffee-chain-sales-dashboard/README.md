@@ -1,26 +1,26 @@
 # Coffee chain sales dashboard
 
-LinkedIn par ek Power BI sales dashboard dekha tha, waisa hi khud banana tha practice ke liye. Brand ya data copy nahi kiya — apni ek imaginary coffee chain banayi aur uska dashboard banaya.
+I saw a Power BI sales dashboard on LinkedIn and wanted to build something similar myself for practice. I did not copy any brand or data. I created an imaginary coffee chain and built its dashboard.
 
-Data 100% synthetic hai — 20,981 transactions, Jan–Dec 2025, 8 states, 5 categories. Kisi real coffee company ka data nahi hai.
+The data is 100% synthetic: 20,981 transactions from January to December 2025, across 8 states and 5 categories. It is not data from any real coffee company.
 
-## Dashboard mein kya hai
+## What is in the dashboard
 
-Upar KPI cards — total sales, quantity, transactions, average order, profit. Neeche mahine ke hisaab se trend, category, state, gender aur channel ke charts. Slicer lagaye hain month/category/state/gender/channel ke — filter badlo to number khud badal jate hain. `dashboard.html` khol ke try kar sakte ho, Excel wala version `excel/` mein hai jisme formula live hain.
+At the top are KPI cards for total sales, quantity, transactions, average order and profit. Below them are charts by month, category, state, gender and channel. I added slicers for month, category, state, gender and channel, so the numbers change when the filters change. You can open `dashboard.html` to try it. The Excel version is in `excel/`, with live formulas.
 
-## Jo numbers aaye
+## The numbers
 
-- Total sales ₹71.57 lakh, 32,219 items, average order ₹341, profit margin 53.7%.
-- November sabse bada mahina (₹7.63 lakh), February sabse kam (₹4.61 lakh). Sardi/festival mein coffee zyada bikti hai, samajh aata hai.
-- Coffee category hi 54.1% sales hai. Sabse zyada bikne wala Cafe Latte (₹10.20 lakh).
-- Delhi sabse aage (15.9%), phir Karnataka aur Maharashtra. Top 3 states hi kareeb 45% sales.
-- Gender split lagbhag barabar hai — Male 49.5%, Female 46.2%. Matlab gender ke hisaab se offer dene se pehle product level dekhna padega.
-- Dine-in 44.8%, Takeaway 34.7%, Online 20.5%.
+- Total sales were ₹71.57 lakh, with 32,219 items, an average order of ₹341 and a profit margin of 53.7%.
+- November was the biggest month, at ₹7.63 lakh, and February was the lowest, at ₹4.61 lakh. More coffee in winter and during festivals makes sense to me.
+- The Coffee category alone was 54.1% of sales. The best-selling item was Cafe Latte, at ₹10.20 lakh.
+- Delhi was first, at 15.9%, followed by Karnataka and Maharashtra. The top 3 states together made up about 45% of sales.
+- The gender split was almost equal: Male 49.5% and Female 46.2%. So before making gender-based offers, I would need to look at the product level.
+- Dine-in was 44.8%, Takeaway 34.7% and Online 20.5%.
 
-## Ek dikkat jo aayi
+## One problem I faced
 
-Pehla version mujhe khud pasand nahi aaya — bahut plain tha, rang bhi ajeeb the. Phir poora redesign kiya, coffee wale rang (espresso/cream) rakhe aur slicer sach mein kaam karne wale banaye. Numbers teeno jagah match karaye — CSV, Excel formula aur HTML — teeno ka total ₹71,56,899.70 hi aata hai.
+I did not like the first version myself. It was too plain and the colours looked odd. I redesigned it fully, used coffee colours (espresso and cream), and made the slicers actually work. I matched the numbers in all three places — the CSV, the Excel formulas and the HTML — and the total is ₹71,56,899.70 in each.
 
-Power BI ki asli .pbix file nahi hai mere paas, DAX measures aur banane ke steps `powerbi_dax.md` mein likhe hain. Power BI Desktop mile to wahi steps follow karke bana lunga.
+I do not have a real Power BI .pbix file. The DAX measures and build steps are written in `powerbi_dax.md`. When I get Power BI Desktop, I will follow the same steps to build it.
 
-TODO: store-wise comparison jodna hai, abhi state tak hi hai.
+TODO: add a store-wise comparison. At present, it only goes down to state level.
