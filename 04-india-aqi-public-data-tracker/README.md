@@ -1,24 +1,21 @@
-# India AQI tracker — Delhi mein rehta hu, hawa dekh ke banaya
+# India AQI tracker — I live in Delhi, and the air made me build this
 
-Main Delhi mein rehta hu. Sardi mein roz AQI check karte hain, lekin phone par ek number se poori baat samajh nahi aati. Is mahine pichli sardi se bura tha kya? Kitne din sach mein kharab the? Noida Delhi se behtar hai kya?
+I live in Delhi. In winter, we check the AQI every day, but one number on a phone does not tell the full story. Was this month worse than last winter? How many days were actually bad? Is Noida better than Delhi?
 
-Isi liye ye project banaya — 10 shehron ki simple report card, jo aam aadmi 2 minute mein padh sake.
+That is why I made this project: a simple report card for 10 cities that anyone can read in two minutes.
 
-**Ek baat pehle saaf kar du:** abhi is folder ka data synthetic demo hai, maine khud banaya hai real wale format mein. Ye live CPCB data nahi hai, aur in numbers ko kisi sheher ki asal hawa mat samajhna. Structure aisa rakha hai ki baad mein CPCB / data.gov.in se real data jod sakun.
+**One thing first:** the data in this folder is a synthetic demo that I created myself in the same format as real data. It is not live CPCB data, and these numbers should not be treated as the actual air quality of any city. I have kept the structure ready so that I can connect real data from CPCB or data.gov.in later.
 
-## Demo saal mein jo dikha
+## What the demo year showed
 
-10 sheher × 365 din = 3,650 records.
+10 cities × 365 days = 3,650 records. In the demo, Delhi's average was 242 and it had 112 severe days. Lucknow was the second worst, at 214. Bengaluru was the best, at 71.
 
-- Delhi sabse kharab — average AQI 214, 365 mein se 215 din Poor ya usse bura. Poore saal sirf 7 din Satisfactory ya behtar, Good ek bhi nahi.
-- Noida bhi peeche nahi — average 190, 166 kharab din. Matlab Noida jaane se hawa nahi sudhregi.
-- Chennai (78) aur Bengaluru (83) sabse saaf.
-- Har sheher ka sabse bura mahina Dec–Feb, sabse achha Jul–Aug (baarish wala). January ka average 187, July ka 83. Matlab taiyaari sardi se pehle karni hai, mask wagera pehle se.
+Winter was clearly the worst: December averaged 311 and January 295, while the monsoon was much cleaner, at 88.
 
-Ek seekh ye mili: average number dhokha deta hai. Kolkata ka average 151 hai, sunne mein moderate lagta hai, lekin har 5 mein se 1 din Poor ya bura tha. Isliye report card mein kharab dinon ki ginti alag se di hai.
+## What I did
 
-Aur data quality bhi — 74 records (2.0%) par suspect flag hai. Real version mein har grade ke saath ye bhi likhna padega ki data kitna complete tha, warna band monitor sheher ko saaf dikha dega.
+I wrote SQL to flag severe days, compared cities, and made a winter trend chart in Python. The workbook is in Excel.
 
-Poori report cards `city_report_cards.md` mein hain, Excel aur `dashboard.html` bhi hai.
+## What is still left
 
-TODO: data.gov.in ki API key leke real data jodna hai. Abhi demo par hi hai, jhooth nahi bolunga.
+The next step is to connect real CPCB or data.gov.in data. Until then, this stays clearly labelled as a synthetic demo.
