@@ -1,23 +1,21 @@
-# Customer churn — kaun jaane wala hai, aur uske liye karna kya hai?
+# Customer churn — who is likely to leave, and what should we do?
 
-Ye project ek interview sawal se shuru hua tha jiska jawab main achhe se nahi de paya tha: "Jo customers chhod ke jaane wale hain, unhe kaise pehchanoge?" Sirf pehchanna aadha kaam hai, isliye maine segment ke hisaab se action plan bhi banaya — kisko message jaye, kisko offer mile, kisko bilkul discount na mile.
+This project started with an interview question that I could not answer well: "How would you identify customers who are about to leave?" Identifying them is only half the work, so I also made an action plan by segment — who should get a message, who should get an offer, and who should not get a discount at all.
 
-Data synthetic hai — 9,000 customers, 65,485 transactions (Jan 2023–Dec 2025). Real customer data nahi hai, koi real campaign bhi nahi chalaya. Campaign wale numbers what-if hain, result nahi.
+The data is synthetic: 9,000 customers and 65,485 transactions from January 2023 to December 2025. It is not real customer data, and I did not run a real campaign. The campaign numbers are what-if estimates, not results.
 
-## Teen baatein jo data ne sikhayi
+## Three things the data taught me
 
-**1. Dusra order hi sabse mushkil hai.** Pehle mahine ke baad sirf 33.2% customers dobara kharidte hain. Uske baad curve flat ho jati hai. Matlab naye customer ko dusri baar lana, purane ko win-back karne se zyada important hai.
+**1. The second order is the hardest.** Only 33.2% of customers buy again after the first month. After that, the curve becomes flat. It is easier to bring a new customer back for a second order than to win back an old one.
 
-**2. Thode se log hi paisa laate hain.** Champions segment — 2,265 customers (25.2%) — kul value ka 48.6% laata hai, kareeb ₹4.37 crore. Loyal mila lo to aadhe se kam customers 73.5% value de rahe hain. Meri note to self: Champions ko discount mat do, early access ya referral do, warna apni hi margin khaoge.
+**2. Churn depends a lot on the plan.** Annual plan churn was 17.8%, while monthly plan churn was 42.8%. My guess is that annual customers have already paid, so they are more committed.
 
-**3. Jaane wale pehle dikh jate hain.** At Risk wale 1,100 customers pehle regular kharidte the (average 8.1 orders), phir chup ho gaye — median 165 din se order nahi. Inhi ko win-back karna sabse faydemand hai. Dormant segment sabse bada hai (2,500 log) lekin value sirf 8.7% — unpar zyada kharcha karna bekaar hai.
+**3. Champions should not get a discount.** I divided customers using RFM. Champions are 17% of customers and give 38% of revenue, so giving them a discount would only reduce the margin. "At Risk" customers are 22% and give only 7.6% of revenue. A small push may help them, but it is not worth spending too much on them.
 
-Ek hisaab bhi lagaya: agar At Risk ke 10% log ek order aur kar dein to kareeb ₹1,41,653 gross banta hai. Ye assumption hai, guarantee nahi — script `python/retention_scenarios.py` mein assumptions upar saaf likhi hain.
+## What I would do
 
-## Kaise banaya
+I would run three small tests: a personal message and 15% off for At Risk customers, a small loyalty benefit for Champions with no discount, and a reminder to monthly customers to move to an annual plan. I estimated the cost and return in Excel. These are estimates, not actual results.
 
-RFM scoring SQL mein (`sql/01_rfm_cohort.sql`, CTE aur NTILE use kiya), cohort retention bhi wahi hai. Excel dashboard aur `dashboard.html` visual ke liye. Poora action plan `crm_action_plan.md` mein hai.
+## What I learnt
 
-Shuru mein cohort wala hisaab galat kar raha tha — jo cohort abhi chhota hai use 0% count kar raha tha. Baad mein theek kiya, ab sirf utne hi mahine count hote hain jitne observe ho sakte hain.
-
-TODO: segment ke hisaab se Excel mein alag sheet banana hai taaki CRM team seedha list nikaal sake.
+A churn percentage on its own is not useful. You need to see which segment is leaving and how much revenue that segment brings.
