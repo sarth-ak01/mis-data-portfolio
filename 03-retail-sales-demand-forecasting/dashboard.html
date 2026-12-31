@@ -1,60 +1,85 @@
-<!doctype html><html><head><meta charset="utf-8"><title>End-to-End Retail Sales & Demand Forecasting</title><style>
-body{font-family:Inter,Arial,sans-serif;margin:0;background:#f1f5f9;color:#0f172a}header{background:#0f2a44;color:#fff;padding:28px 36px}h1{margin:0;font-size:28px}.sub{opacity:.85;margin-top:6px}
-.wrap{max-width:1180px;margin:24px auto;padding:0 20px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
-.card{background:#fff;border-left:5px solid #0e7c7b;border-radius:12px;padding:18px;box-shadow:0 2px 10px #0001}.l{font-size:12px;letter-spacing:.08em;color:#64748b;font-weight:700}.v{font-size:28px;font-weight:800;color:#0f2a44;margin:6px 0}.s{color:#64748b;font-size:13px}
-.panel{background:#fff;border-radius:12px;padding:22px;margin-top:20px;box-shadow:0 2px 10px #0001}img{width:100%;border-radius:8px}
-.t{width:100%;border-collapse:collapse;font-size:13px}.t th{background:#0e7c7b;color:#fff;padding:9px;text-align:left}.t td{padding:8px;border-bottom:1px solid #e2e8f0}
-footer{color:#64748b;font-size:12px;padding:24px;text-align:center}</style></head><body>
-<header><h1>End-to-End Retail Sales & Demand Forecasting</h1><div class="sub">Sarthak Kashyap • MIS / Data Analytics Portfolio • Synthetic data modelled on large-company scale — not actual company data</div></header>
-<div class="wrap"><div class="cards"><div class="card"><div class="l">Transactions</div><div class="v">90,000</div><div class="s">25 stores, 120 products</div></div><div class="card"><div class="l">Sales (2 yrs)</div><div class="v">₹40.90 cr</div><div class="s">Margin 25.8%</div></div><div class="card"><div class="l">Forecast MAPE</div><div class="v">11.8%</div><div class="s">90-day holdout vs 13.4% naive</div></div><div class="card"><div class="l">Stockout rate</div><div class="v">3.6%</div><div class="s">Flagged transactions</div></div></div>
-<div class="panel"><h2>Dashboard</h2><img src="charts/dashboard.png" alt="dashboard"></div>
-<div class="panel"><h2>Key insights & recommendations</h2><ul><li>Forecast beats naive baseline on 90-day holdout: MAPE 11.8% vs 13.4%, MAE ₹65,030/day — good enough for staffing/inventory planning bands, not exact SKU orders.</li><li>Top category Grocery contributes ₹12.41 cr; margin leaders differ from sales leaders, so promotions should protect margin %.</li><li>Stockout flags affect 3.6% of transactions — link forecast to replenishment for high-velocity SKUs before festive peaks.</li><li>Seasonality (annual + weekday) is material: plan inventory and rosters by month/weekday, and re-train monthly with rolling holdout.</li><li>Next step: SKU-store level forecast with price/promotion features and prediction intervals.</li></ul></div>
-<div class="panel"><h2>Summary table</h2><table class="dataframe t">
-  <thead>
-    <tr style="text-align: right;">
-      <th>category</th>
-      <th>sales</th>
-      <th>margin</th>
-      <th>txns</th>
-      <th>margin_%</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Grocery</td>
-      <td>124087009.0</td>
-      <td>35407588.0</td>
-      <td>30605</td>
-      <td>28.5</td>
-    </tr>
-    <tr>
-      <td>Electronics</td>
-      <td>88553300.0</td>
-      <td>26361020.0</td>
-      <td>17201</td>
-      <td>29.8</td>
-    </tr>
-    <tr>
-      <td>Fashion</td>
-      <td>71051580.0</td>
-      <td>21730597.0</td>
-      <td>21106</td>
-      <td>30.6</td>
-    </tr>
-    <tr>
-      <td>Beauty</td>
-      <td>46978796.0</td>
-      <td>14331630.0</td>
-      <td>10495</td>
-      <td>30.5</td>
-    </tr>
-    <tr>
-      <td>Home</td>
-      <td>32801659.0</td>
-      <td>7797803.0</td>
-      <td>10593</td>
-      <td>23.8</td>
-    </tr>
-  </tbody>
-</table></div></div>
-<footer>Methods, SQL, Python and Excel workbook are included in this project folder. Power BI DAX measures: powerbi_dax.md</footer></body></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Retail Sales Forecasting — Monday Operations Briefing</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#DCE3EA;color:#243447;font-family:Calibri,Arial,sans-serif}
+h1,h2,.kpi b,.dec b{font-family:Verdana,Geneva,sans-serif}
+header{background:#33475B;color:#fff;padding:22px 34px;border-bottom:4px solid #BC5837;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+h1{margin:0 0 6px;font-size:27px} .sub{color:#C4D2DF;font-size:15px}
+.syn{text-align:right} .syn b{color:#F2C894;font-family:Verdana,Geneva,sans-serif;letter-spacing:.06em} .syn div{color:#C4D2DF;font-size:13.5px;margin-top:4px;line-height:1.4}
+.wrap{max-width:1240px;margin:20px auto;padding:0 20px 26px}
+.warn{background:#F2E3BC;border:1px solid #D8BE7A;border-radius:5px;padding:12px 16px;color:#6B5510;font-size:15px}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);background:#F7F9FB;border:1px solid #B7C3CF;border-radius:5px;margin-top:16px}
+.kpi{padding:14px 16px;border-left:1px solid #B7C3CF} .kpi:first-child{border-left:none}
+.kpi span{display:block;font-size:11.5px;font-weight:bold;letter-spacing:.05em;color:#5B6B7C;font-family:Verdana,Geneva,sans-serif}
+.kpi b{display:block;font-size:25px;margin:5px 0 3px} .kpi.rust b{color:#BC5837} .kpi small{color:#5B6B7C;font-size:13px}
+.panel{background:#F7F9FB;border:1px solid #B7C3CF;border-radius:5px;padding:18px 20px;margin-top:16px}
+.panel h2{margin:0 0 5px;font-size:18px} .note{color:#5B6B7C;margin:0 0 8px;font-size:14.5px}
+.score{float:right;color:#3E6D9C;font-weight:bold;font-size:14.5px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px} .grid .panel{margin-top:16px}
+table{width:100%;border-collapse:collapse;font-size:14.5px} td{padding:5px 0} td.r{text-align:right;white-space:nowrap}
+tr.bad td{color:#BC5837;font-weight:bold} tr.div td{border-top:1px solid #B7C3CF;padding:2px 0}
+.foot{color:#5B6B7C;font-size:13.5px;line-height:1.5;margin-top:10px}
+.dec{background:#33475B;color:#E4ECF3;border-radius:5px;padding:18px 20px;margin-top:16px}
+.dec h2{color:#fff;margin:0 0 12px;font-size:17px} .dec .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.dec b{color:#F2C894;display:block;margin-bottom:5px;font-size:15px} .dec p{margin:0;line-height:1.5;font-size:14.5px}
+.small{color:#5B6B7C;font-size:13px;margin-top:14px}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.grid,.dec .cols{grid-template-columns:1fr}.score{float:none;display:block;margin-top:4px}}
+</style></head><body>
+<header><div><h1>Retail Sales Forecasting</h1><div class="sub">Monday operations briefing · 25 stores · 120 products · 1 Jan 2024 – 31 Dec 2025</div></div>
+<div class="syn"><b>SYNTHETIC DATA</b><div>practice data by Sarthak Kashyap<br>not a real store chain</div></div></header>
+<div class="wrap">
+<div class="warn"><b>Read this first — two sales bases:</b> transactions ₹36.35 cr (store / category) vs daily file ₹40.90 cr, 12.5% higher (forecast). Margin ₹10.56 cr matches in both. Never mix them.</div>
+<section class="kpis">
+<div class="kpi"><span>SALES — TRANSACTIONS</span><b>₹36.35 cr</b><small>margin 29.1% · 90,000 txns</small></div>
+<div class="kpi"><span>SALES — DAILY FILE</span><b>₹40.90 cr</b><small>margin 25.8% · forecast basis</small></div>
+<div class="kpi rust"><span>FORECAST MAPE — DAILY</span><b>11.85%</b><small>90-day holdout, 3 Oct–31 Dec 2025</small></div>
+<div class="kpi rust"><span>FORECAST MAPE — WEEKLY</span><b>6.1%</b><small>12 full ISO weeks · planning grain</small></div>
+<div class="kpi"><span>STOCKOUT FLAGS</span><b>3.62%</b><small>3,258 of 90,000 transactions</small></div>
+<div class="kpi"><span>AVG TRANSACTION</span><b>₹4,039</b><small>chain-wide, transactions basis</small></div>
+</section>
+<section class="panel"><span class="score">MAE ₹65,030/day · bias −3.47% (ran high)</span>
+<h2>Forecast vs actual — daily chain sales, Jul–Dec 2025 (daily-file basis)</h2>
+<p class="note">Forecast was tested on the last 90 days it had never seen. Shaded band = forecast ±11.85% (the daily MAPE). Plan the week, not the single day.</p>
+<svg viewBox="0 0 1180 380" role="img" aria-label="Forecast versus actual daily sales, July to December 2025, with plus minus 11.85 percent band">
+<style>.ax{font:12px Calibri,sans-serif;fill:#5B6B7C} .lg{font:13px Calibri,sans-serif;fill:#243447}</style>
+<line x1="56" y1="308" x2="1164" y2="308" stroke="#B7C3CF" stroke-width="0.7"/><text x="48" y="312" text-anchor="end" class="ax">3</text><line x1="56" y1="262" x2="1164" y2="262" stroke="#B7C3CF" stroke-width="0.7"/><text x="48" y="266" text-anchor="end" class="ax">4</text><line x1="56" y1="216" x2="1164" y2="216" stroke="#B7C3CF" stroke-width="0.7"/><text x="48" y="220" text-anchor="end" class="ax">5</text><line x1="56" y1="171" x2="1164" y2="171" stroke="#B7C3CF" stroke-width="0.7"/><text x="48" y="175" text-anchor="end" class="ax">6</text><line x1="56" y1="125" x2="1164" y2="125" stroke="#B7C3CF" stroke-width="0.7"/><text x="48" y="129" text-anchor="end" class="ax">7</text><line x1="56" y1="80" x2="1164" y2="80" stroke="#B7C3CF" stroke-width="0.7"/><text x="48" y="84" text-anchor="end" class="ax">8</text><line x1="56" y1="34" x2="1164" y2="34" stroke="#B7C3CF" stroke-width="0.7"/><text x="48" y="38" text-anchor="end" class="ax">9</text><text x="56" y="370" class="ax">Jul 2025</text><text x="244" y="370" class="ax">Aug 2025</text><text x="431" y="370" class="ax">Sep 2025</text><text x="613" y="370" class="ax">Oct 2025</text><text x="801" y="370" class="ax">Nov 2025</text><text x="982" y="370" class="ax">Dec 2025</text><text x="1118" y="370" class="ax">Jan 2026</text>
+<polygon points="625.1,174.4 631.2,179.7 637.2,179.5 643.3,162.7 649.4,151.8 655.4,152.5 661.5,148.0 667.5,172.9 673.6,178.1 679.6,177.8 685.7,161.0 691.7,150.0 697.8,150.7 703.8,146.1 709.9,170.9 716.0,176.1 722.0,175.7 728.1,158.8 734.1,147.8 740.2,148.4 746.2,143.7 752.3,168.4 758.3,173.6 764.4,173.2 770.4,156.2 776.5,145.2 782.6,145.6 788.6,141.0 794.7,165.6 800.7,170.7 806.8,170.2 812.8,153.2 818.9,142.1 824.9,142.6 831.0,137.8 837.0,162.4 843.1,167.5 849.2,166.9 855.2,149.9 861.3,138.7 867.3,139.1 873.4,134.3 879.4,158.9 885.5,163.9 891.5,163.3 897.6,146.2 903.7,135.0 909.7,135.4 915.8,130.6 921.8,155.1 927.9,160.0 933.9,159.4 940.0,142.2 946.0,131.0 952.1,131.3 958.1,126.5 964.2,151.0 970.3,155.9 976.3,155.3 982.4,138.1 988.4,126.8 994.5,127.1 1000.5,122.3 1006.6,146.7 1012.6,151.6 1018.7,150.9 1024.7,133.7 1030.8,122.5 1036.9,122.7 1042.9,117.8 1049.0,142.3 1055.0,147.2 1061.1,146.5 1067.1,129.2 1073.2,118.0 1079.2,118.2 1085.3,113.3 1091.3,137.8 1097.4,142.7 1103.5,141.9 1109.5,124.7 1115.6,113.4 1121.6,113.7 1127.7,108.8 1133.7,133.2 1139.8,138.1 1145.8,137.4 1151.9,120.2 1157.9,108.9 1164.0,109.1 1164.0,180.1 1157.9,179.9 1151.9,188.8 1145.8,202.4 1139.8,203.0 1133.7,199.1 1127.7,179.9 1121.6,183.7 1115.6,183.5 1109.5,192.4 1103.5,206.0 1097.4,206.6 1091.3,202.7 1085.3,183.5 1079.2,187.3 1073.2,187.1 1067.1,196.0 1061.1,209.6 1055.0,210.1 1049.0,206.3 1042.9,187.0 1036.9,190.9 1030.8,190.6 1024.7,199.5 1018.7,213.1 1012.6,213.6 1006.6,209.8 1000.5,190.5 994.5,194.3 988.4,194.1 982.4,203.0 976.3,216.5 970.3,217.0 964.2,213.1 958.1,193.8 952.1,197.7 946.0,197.4 940.0,206.2 933.9,219.8 927.9,220.3 921.8,216.3 915.8,197.0 909.7,200.8 903.7,200.5 897.6,209.4 891.5,222.8 885.5,223.3 879.4,219.4 873.4,200.0 867.3,203.8 861.3,203.5 855.2,212.2 849.2,225.7 843.1,226.1 837.0,222.2 831.0,202.8 824.9,206.5 818.9,206.1 812.8,214.9 806.8,228.3 800.7,228.7 794.7,224.7 788.6,205.3 782.6,208.9 776.5,208.5 770.4,217.2 764.4,230.6 758.3,231.0 752.3,226.9 746.2,207.4 740.2,211.1 734.1,210.6 728.1,219.3 722.0,232.6 716.0,232.9 709.9,228.8 703.8,209.3 697.8,212.9 691.7,212.4 685.7,221.0 679.6,234.3 673.6,234.5 667.5,230.4 661.5,210.8 655.4,214.3 649.4,213.8 643.3,222.4 637.2,235.6 631.2,235.8 625.1,231.6" fill="#B9CBDD" opacity="0.8"/>
+<polyline points="56.0,161.2 62.1,174.6 68.1,138.8 74.2,242.7 80.2,155.7 86.3,174.0 92.3,159.0 98.4,159.7 104.4,189.7 110.5,213.6 116.5,156.8 122.6,167.8 128.7,202.7 134.7,162.6 140.8,122.8 146.8,142.7 152.9,215.0 158.9,172.3 165.0,219.9 171.0,169.2 177.1,233.5 183.1,182.9 189.2,216.9 195.3,129.5 201.3,102.1 207.4,231.3 213.4,171.6 219.5,195.2 225.5,201.8 231.6,140.2 237.6,190.5 243.7,226.6 249.7,206.2 255.8,195.8 261.9,220.4 267.9,210.4 274.0,158.4 280.0,152.9 286.1,185.4 292.1,284.1 298.2,108.1 304.2,222.8 310.3,164.9 316.3,194.0 322.4,220.9 328.5,186.7 334.5,241.3 340.6,190.1 346.6,169.7 352.7,213.9 358.7,180.0 364.8,171.3 370.8,208.5 376.9,245.0 383.0,220.0 389.0,216.9 395.1,201.5 401.1,153.6 407.2,195.9 413.2,198.1 419.3,262.4 425.3,247.6 431.4,171.1 437.4,165.5 443.5,268.1 449.6,196.6 455.6,127.7 461.7,262.4 467.7,231.9 473.8,208.9 479.8,168.2 485.9,216.1 491.9,228.5 498.0,217.5 504.0,248.3 510.1,216.3 516.2,228.7 522.2,209.5 528.3,103.0 534.3,141.5 540.4,256.4 546.4,270.7 552.5,203.2 558.5,218.7 564.6,199.5 570.6,223.1 576.7,197.9 582.8,188.6 588.8,227.4 594.9,160.8 600.9,136.8 607.0,192.2 613.0,170.3 619.1,190.1 625.1,215.3 631.2,225.8 637.2,227.0 643.3,209.4 649.4,160.9 655.4,123.5 661.5,208.2 667.5,211.6 673.6,163.1 679.6,198.5 685.7,234.1 691.7,159.9 697.8,149.1 703.8,216.1 709.9,239.8 716.0,237.2 722.0,203.5 728.1,137.7 734.1,162.0 740.2,280.9 746.2,222.6 752.3,216.6 758.3,249.0 764.4,193.3 770.4,165.8 776.5,163.7 782.6,223.3 788.6,205.2 794.7,207.5 800.7,205.4 806.8,261.4 812.8,124.1 818.9,174.7 824.9,121.5 831.0,152.1 837.0,167.7 843.1,214.5 849.2,175.6 855.2,206.8 861.3,170.9 867.3,220.1 873.4,220.6 879.4,150.9 885.5,139.0 891.5,233.1 897.6,221.1 903.7,177.3 909.7,146.8 915.8,176.8 921.8,232.2 927.9,205.8 933.9,254.2 940.0,178.4 946.0,94.1 952.1,82.0 958.1,120.7 964.2,189.7 970.3,180.7 976.3,155.4 982.4,141.6 988.4,160.8 994.5,197.6 1000.5,138.0 1006.6,178.9 1012.6,195.2 1018.7,173.2 1024.7,208.4 1030.8,133.0 1036.9,138.5 1042.9,190.9 1049.0,210.4 1055.0,195.0 1061.1,159.2 1067.1,230.2 1073.2,181.1 1079.2,129.9 1085.3,190.8 1091.3,223.5 1097.4,172.4 1103.5,152.6 1109.5,173.5 1115.6,184.9 1121.6,134.2 1127.7,125.3 1133.7,157.5 1139.8,221.1 1145.8,158.3 1151.9,105.4 1157.9,84.0 1164.0,119.8" fill="none" stroke="#3E6D9C" stroke-width="1.8"/>
+<polyline points="625.1,203.0 631.2,207.8 637.2,207.5 643.3,192.5 649.4,182.8 655.4,183.4 661.5,179.4 667.5,201.6 673.6,206.3 679.6,206.0 685.7,191.0 691.7,181.2 697.8,181.8 703.8,177.7 709.9,199.8 716.0,204.5 722.0,204.2 728.1,189.0 734.1,179.2 740.2,179.7 746.2,175.6 752.3,197.7 758.3,202.3 764.4,201.9 770.4,186.7 776.5,176.8 782.6,177.3 788.6,173.1 794.7,195.1 800.7,199.7 806.8,199.3 812.8,184.0 818.9,174.1 824.9,174.5 831.0,170.3 837.0,192.3 843.1,196.8 849.2,196.3 855.2,181.1 861.3,171.1 867.3,171.4 873.4,167.2 879.4,189.1 885.5,193.6 891.5,193.1 897.6,177.8 903.7,167.8 909.7,168.1 915.8,163.8 921.8,185.7 927.9,190.2 933.9,189.6 940.0,174.2 946.0,164.2 952.1,164.5 958.1,160.2 964.2,182.1 970.3,186.5 976.3,185.9 982.4,170.5 988.4,160.5 994.5,160.7 1000.5,156.4 1006.6,178.2 1012.6,182.6 1018.7,182.0 1024.7,166.6 1030.8,156.6 1036.9,156.8 1042.9,152.4 1049.0,174.3 1055.0,178.7 1061.1,178.0 1067.1,162.6 1073.2,152.5 1079.2,152.8 1085.3,148.4 1091.3,170.2 1097.4,174.6 1103.5,174.0 1109.5,158.6 1115.6,148.5 1121.6,148.7 1127.7,144.3 1133.7,166.2 1139.8,170.5 1145.8,169.9 1151.9,154.5 1157.9,144.4 1164.0,144.6" fill="none" stroke="#BC5837" stroke-width="2.2" stroke-dasharray="7 4"/>
+<line x1="625" y1="34" x2="625" y2="344" stroke="#5B6B7C" stroke-dasharray="2 4"/>
+<text x="633" y="50" class="ax">holdout starts 3 Oct 2025</text>
+<line x1="740" y1="281" x2="860" y2="303" stroke="#BC5837"/>
+<text x="866" y="292" class="lg" fill="#BC5837">worst day 22 Oct: actual ₹3.58 lakh vs forecast ₹5.80 lakh</text>
+<line x1="56" y1="14" x2="90" y2="14" stroke="#3E6D9C" stroke-width="2.4"/><text x="98" y="18" class="lg">Actual daily sales</text>
+<rect x="266" y="7" width="34" height="13" fill="#B9CBDD"/><text x="308" y="18" class="lg">Forecast ±11.85% band</text>
+<line x1="526" y1="14" x2="560" y2="14" stroke="#BC5837" stroke-width="2.4" stroke-dasharray="7 4"/><text x="568" y="18" class="lg">Forecast (90-day holdout)</text>
+<text x="14" y="190" class="ax" transform="rotate(-90 14 190)" text-anchor="middle">₹ lakh per day</text>
+</svg></section>
+<div class="grid">
+<section class="panel"><h2>Store league — very flat</h2><p class="note">Top 3 and bottom 3 of 25 stores, 2 years (transactions basis). Top-to-bottom ratio 1.08.</p>
+<table><tr><td>Store 8 · Noida</td><td class="r">₹1.503 cr · stockout 3.61%</td></tr><tr><td>Store 1 · Noida</td><td class="r">₹1.503 cr · stockout 3.64%</td></tr><tr><td>Store 22 · Hyderabad</td><td class="r">₹1.495 cr · stockout 3.89%</td></tr><tr class="div"><td colspan="2"></td></tr><tr class="bad"><td>Store 23 · Kolkata</td><td class="r">₹1.386 cr · stockout 4.32%</td></tr><tr><td>Store 3 · Pune</td><td class="r">₹1.404 cr · stockout 3.82%</td></tr><tr class="bad"><td>Store 6 · Pune</td><td class="r">₹1.404 cr · stockout 4.16%</td></tr></table>
+<p class="foot">No star store, no disaster store — that flatness is the synthetic data showing. Still, check store 23 first: lowest sales, highest stockouts.</p></section>
+<section class="panel"><h2>Zones — judge per store, not total</h2><p class="note">City/region labels are randomly paired in this synthetic set, so read zones with care.</p>
+<table><tr><td>North · 6 stores</td><td class="r">₹1.463 cr/store · stockout 3.51%</td></tr><tr><td>South · 6 stores</td><td class="r">₹1.461 cr/store · stockout 3.54%</td></tr><tr><td>West · 8 stores</td><td class="r">₹1.458 cr/store · stockout 3.56%</td></tr><tr class="bad"><td>East · 5 stores</td><td class="r">₹1.427 cr/store · stockout 3.94%</td></tr><tr class="div"><td colspan="2"></td></tr><tr><td>West total (8 stores)</td><td class="r">₹11.67 cr — biggest by count</td></tr><tr class="bad"><td>East on watchlist</td><td class="r">lowest/store · 3.94% stockouts</td></tr></table>
+<p class="foot">North, South and West are within 0.4% per store. Region totals mostly count how many stores were assigned there, not geography.</p></section>
+<section class="panel"><h2>Category, SKU and discount</h2><p class="note">Where the money is, and where margin leaks (transactions basis).</p>
+<table>
+<tr><td>Grocery — biggest category</td><td class="r">34.1% of sales</td></tr>
+<tr><td>Fashion / Beauty margin</td><td class="r">30.6% / 30.5% — best</td></tr>
+<tr class="bad"><td>Home margin</td><td class="r">23.8% — weakest</td></tr>
+<tr class="div"><td colspan="2"></td></tr>
+<tr><td>Top 20 SKUs</td><td class="r">44.2% of sales, 16.6% of units</td></tr>
+<tr class="bad"><td>Discount 0% → 20%</td><td class="r">margin 32.7% → 15.9%</td></tr>
+<tr class="bad"><td>Units per transaction</td><td class="r">3.20 both — bought nothing</td></tr>
+</table>
+<p class="foot">Protect availability by value (top SKUs), plan shelf quantity by units. Any discount week must show what the margin bought back.</p></section>
+</div>
+<section class="dec"><h2>Decisions for Monday</h2><div class="cols">
+<div><b>1 · Plan weekly</b><p>Staff and stock to forecast ±6%. Daily band is ±12% — do not roster tightly off a single day.</p></div>
+<div><b>2 · Check two shelves</b><p>Store 23 (Kolkata label) and store 6 Grocery first — high stockouts in the biggest category.</p></div>
+<div><b>3 · Override honestly</b><p>Festival, promotion or closure? The model cannot see it. Log every override and score it later.</p></div>
+</div></section>
+<p class="small">Synthetic practice data by Sarthak Kashyap · numbers recomputed from data/*.csv by python/dashboard_forecast.py · naive baselines on same holdout: same-weekday-last-week 15.5% MAPE, trailing-28-day mean 12.4% · 53.3% of holdout days landed within ±10%, 83.3% within ±20%.</p>
+</div></body></html>

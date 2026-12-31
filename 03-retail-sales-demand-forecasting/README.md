@@ -1,23 +1,39 @@
-# Retail sales forecasting — my largest project
+# Retail Sales Forecasting — my biggest project
 
-This is my largest project: 90,000 transactions, 25 stores, 120 products and two years of data (2024–2025). The data is synthetic and I made it for practice. It is not data from a real store chain.
+![Retail Sales Forecasting dashboard](charts/dashboard.png)
 
-I wanted to learn MIS work end to end: cleaning the data, calculating KPIs in SQL, making an Excel dashboard, and then preparing a forecast. I have written it like a Monday morning briefing, as if I had to tell the operations team where to focus this week.
+This is my biggest project: 90,000 transactions, 25 stores, 120 products, two years of data (2024–2025). The data is synthetic — I created it for practice, it is not any real store chain's data.
 
-## First, a data problem that I found myself
+I wanted to learn end-to-end MIS work: cleaning data, pulling KPIs with SQL, building an Excel dashboard, then forecasting. So I have written it up like a Monday morning briefing — the way you would tell an operations team where to pay attention this week.
 
-While reconciling the numbers, I found that two sales figures did not match. Adding up the transactions gives two-year sales of ₹36.35 crore, but the daily file shows ₹40.90 crore — 12.5% more. The margin in rupees is the same in both, which means one file shows sales twice, and the margin percentage also comes out wrong. So I have used the transaction file as the source of truth and kept the daily file only for reference.
+## First, a data problem I found myself
 
-This took me some time to understand, but it was an important lesson. First check whether the numbers agree with each other, and only then make charts.
+While reconciling, I found the two sales numbers do not agree. Add up the transactions and two years of sales come to ₹36.35 crore; the daily file says ₹40.90 crore — 12.5% higher. Margin in rupees is identical in both (₹10.56 crore), and so are transaction and stockout counts. So one file's sales column is on the wrong scale.
 
-## What the numbers say
+That is why I kept the two bases separate: store and SKU decisions use the transactions file, the forecast uses the daily series. I never mix them. I raise this myself in interviews — better to be upfront on day one than to hide a mistake.
 
-Sales grew 17.5% in 2025. But the best month, October 2025, gave ₹1.92 crore, and November and December fell to ₹1.58 crore. This fall is because the data is synthetic, so I should not claim it as a real trend.
+## What the data says
 
-The top 10 SKUs give only 16% of sales, so the business is not dependent on a few products. The South zone is the strongest, with a 27.2% margin, and Bengaluru and Hyderabad together account for 18.5% of sales.
+- All stores look almost the same — top store ₹1.503 crore, bottom ₹1.386 crore, a ratio of only 1.08. A real chain would not be this flat; that is the synthetic data showing. Even so, store 23 deserves a look: lowest sales and the highest stockout rate (4.32% against a chain average of 3.62%).
+- Grocery is the biggest category at 34.1% of sales. Fashion and Beauty carry the best margin (about 30.5% each), Home the weakest at 23.8%.
+- The top 20 SKUs bring in 44.2% of sales but only 16.6% of units. So protect availability by value, and plan shelf quantity by units.
+- Discounts did not lift units in this data — margin fell from 32.7% at no discount to 15.9% at 20% off, while units per transaction stayed at 3.20. Any discount week has to answer for what the margin bought back.
 
-The forecast is also honest. The model did not work very well: 33% MAPE on daily data and 18% on weekly data. The main reason was the sudden dip in November and December. I have not hidden the error.
+## The forecast, and my biggest mistake
 
-## What I would do next
+In the first version I trained and tested on the same data — the result looked great, and it was a lie. Then I held back the last 90 days (3 Oct – 31 Dec 2025) and tested only on those. The honest number: daily MAPE 11.85%, weekly MAPE 6.1% over 12 full ISO weeks. It still beats simple baselines on the same holdout — same weekday last week scores 15.5%, a trailing-28-day average 12.4% — but not by a landslide.
 
-I would watch the South zone and the top stores more closely, and fix the daily file before using it for any report.
+So the forecast is fine for weekly planning, not for an exact daily number. And if there is a festival, a promotion or a store closure, do not trust it at all — none of that exists in the training data. The worst holdout day, 22 Oct 2025, came in at ₹3.58 lakh against a ₹5.80 lakh forecast. That is what an unseen event looks like.
+
+## Files
+
+- `charts/dashboard.png` — the dashboard above (also `dashboard.html`, same design)
+- `excel/Retail_Sales_Forecasting_Dashboard.xlsx` — dashboard sheet with native Excel charts, plus data sheets and formulas
+- `python/dashboard_forecast.py` — recomputes every number on the dashboard from `data/*.csv`
+- `sql/` — KPI, store league and reorder queries
+- `powerbi_dax.md` — Power BI measures and build notes
+- `store_ops_playbook.md` — the detailed operations playbook
+
+TODO: rebuild the daily file from the transactions so the two sales bases agree. Still pending.
+
+*Correction note (31 Dec 2026): while redesigning the dashboard I recomputed every figure from the CSVs. One number in the playbook was wrong — the top 20 SKUs are 16.6% of units, not 17.8% as previously written. Everything else checked out, including daily MAPE 11.85% and weekly MAPE 6.1% (12 full ISO calendar weeks).*
