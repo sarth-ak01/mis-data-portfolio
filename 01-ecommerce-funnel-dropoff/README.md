@@ -26,4 +26,16 @@ Pehle mobile landing par product + price + delivery upar dikhata, phir cart remi
 
 Tools: SQL queries `sql/` mein, Python cleaning ke liye, Excel dashboard `excel/` mein, `dashboard.html` khol ke visual dekh sakte ho. Power BI DAX practice `powerbi_dax.md` mein hai.
 
+## 31 Dec 2026 update — category ya region ki galti hai kya?
+
+Aaj ek aur sawal check kiya jo pehle chhod diya tha: kahin leak kisi ek category ya ek region mein to nahi hai? Agar Fashion hi kharab hota to fix bhi Fashion page par hota, poori site par nahi.
+
+Jawab: nahi. Saari 6 categories mein product view 55.47%–56.48% ke beech hai aur conversion 5.42% (Grocery) se 5.89% (Beauty) tak — matlab lagbhag same. Regions mein bhi yahi haal hai, product view har jagah kareeb 56%, conversion 5.52%–5.94%. Ek chhoti si cheez alag dikhi: East se North ke muqable sessions kam aate hain (9,696 vs 23,984) lekin revenue per session sabse zyada hai, ₹150.4, jabki North mein ₹132.4 hai. Dono baatein hain — East mein conversion bhi sabse zyada hai (5.94%, North 5.61%) aur order value bhi zyada hai (₹2,532 vs ₹2,360).
+
+Isse mera pehle wala conclusion aur pakka ho gaya: problem category ya region ki nahi hai, device aur channel ki hai. Mobile par product view 53.75% aur Social par 44.26% — ye gap category wale gap se kahin bada hai. To agar real company hoti to main category-wise page redesign par paisa nahi lagata; pehle mobile landing aur Social landing page fix karta, kyunki leak wahin hai.
+
+Ek imaandari wali baat: data synthetic hai, isliye category/region ka itna flat hona shayad mere data generation ka asar bhi ho sakta hai — real data mein categories mein zyada farak hota hai. Ye check karna phir bhi zaroori tha, warna main galat jagah fix dhoondhta rehta.
+
+Numbers `python/category_region_check.py` se nikale, output `data/by_category.csv` aur `data/by_region.csv` mein hai, SQL version `sql/03_category_region_check.sql` mein.
+
 TODO: checkout step ko payment method ke hisaab se todna hai, abhi nahi kiya.
