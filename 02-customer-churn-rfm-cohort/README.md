@@ -23,3 +23,11 @@ RFM scoring is in SQL (`sql/01_rfm_cohort.sql`, using CTEs and NTILE), and cohor
 In the beginning, my cohort calculation was wrong — I was counting young cohorts as 0% for months that had not happened yet. I fixed that later, so only months that can actually be observed are counted. One more honest note: newer cohorts retain better in this data, which is likely an effect of how the synthetic data was generated, not a real business improvement.
 
 TODO: add a separate Excel sheet per segment so a CRM team can pull the customer list directly.
+
+## Update, 1 Jan 2027: my day-30 nudge was too early
+
+I checked when the second order actually happens, because my CRM plan stopped nudging new customers after day 30. That was too early. Looking only at customers whose first order was on or before 31 Dec 2024 — so everyone had at least 12 months to repeat — 6,363 customers, 96.0% did order again, but the median gap to the second order was 67 days. Only 26.6% repeated within 30 days; 45.1% within 60 days and 57.6% within 90 days.
+
+So the decision changes: keep a light onboarding touch going to about day 60–90 instead of treating day 30 as the deadline. Customers who repeated within 30 days were also worth more in their first year (average about Rs 10,376 vs Rs 4,053 for those who took over 90 days), but I should not over-claim that — repeating early leaves more of the year to order in, so this is association, not proof a message causes the value. The honest test is still a holdout.
+
+One mistake I nearly made here: counting recent first-time buyers as non-repeaters. They have simply not had time yet. The cutoff above fixes that. Code: `python/second_order_timing.py`, SQL version in `sql/02_second_order_timing.sql`, summary in `data/second_order_timing.csv`.
