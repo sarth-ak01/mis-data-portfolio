@@ -25,6 +25,20 @@ In the first version I trained and tested on the same data — the result looked
 
 So the forecast is fine for weekly planning, not for an exact daily number. And if there is a festival, a promotion or a store closure, do not trust it at all — none of that exists in the training data. The worst holdout day, 22 Oct 2025, came in at ₹3.58 lakh against a ₹5.80 lakh forecast. That is what an unseen event looks like.
 
+## Update, 2 Jan 2027 — are the big SKUs also the jumpy ones?
+
+I expected the A-class SKUs to need their own forecast because their demand would be more unstable. That was my assumption, and it was wrong on this data.
+
+I split the 120 SKUs two ways: ABC by sales value, and XYZ by how much weekly units jump around (CV of weekly units, 105 weeks, zero-sale weeks counted as zero). The result is almost boring, which is exactly the point:
+
+- A is 47 SKUs and 70.2% of sales, but only 38.8% of units. C is 36 SKUs, 9.8% of sales and still 30.1% of units.
+- Median units per SKU are nearly identical in all three classes — 2,397 in A, 2,398 in B, 2,393 in C. What changes is price: median ₹1,911 in A against ₹470 in C. Sales and unit price move together almost perfectly (correlation 0.998); sales and units barely move together at all (0.024).
+- Demand stability is the same everywhere too. Median CV is 0.410 in A, 0.411 in B and 0.417 in C, and 119 of 120 SKUs land in X (CV below 0.5). The only exception is SKU 69, a Grocery item at CV 0.515 — just over the line, not a crisis.
+
+So on this data, "A-class" means expensive, not fast-selling and not unstable. My decision from this: protect A-class availability because one missed unit costs more rupees, but do not build separate volatile-demand safety stock or a special forecast for them — the quantity pattern is the same as every other SKU. A pooled weekly forecast plus value-based availability checks is enough here.
+
+One honest limit: a real chain would not look like this. Real A items usually do sell faster, and slow C items often have lumpy, zero-heavy weeks. My synthetic generator gave every SKU similar unit demand, so this check also tells me where my practice data is too neat. In a real MIS job I would rerun the same ABC-XYZ before trusting any reorder rule. Script: `python/abc_xyz_check.py`, query: `sql/03_abc_xyz.sql`, output: `data/abc_xyz.csv`.
+
 ## Files
 
 - `charts/dashboard.png` — the dashboard above (also `dashboard.html`, same design)
